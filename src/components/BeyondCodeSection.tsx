@@ -15,12 +15,12 @@ export default function BeyondCodeSection({ instagramUrl, items }: { instagramUr
       <div className="section-header">
         <div className="section-tag">
           <IconMusic />
-          <span>INTERESTS // BEYOND THE TERMINAL</span>
+          <span>Interests</span>
         </div>
         <h2 id="beyond-heading" className="section-title">
           Beyond the Code
         </h2>
-        <p className="section-desc">Interests and activities outside the screen.</p>
+        <p className="section-desc">Interests and activities outside the screen</p>
       </div>
 
       <div className="beyond-grid">

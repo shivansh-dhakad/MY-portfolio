@@ -11,7 +11,7 @@ const TABS: ('all' | State)[] = ['all', 'published', 'draft', 'archived']
 export default function ProjectsList() {
   const [rows, setRows] = useState<Row[] | null>(null)
   const [tab, setTab] = useState<'all' | State>('all')
-  const { busy, notice, task } = useTask()
+  const { busy, notice, setNotice, task } = useTask()
 
   const load = async () =>
     setRows(await run<Row[]>(client().from('projects').select('id,slug,title,state,status,featured,sort_order,cover_path').order('sort_order')))
@@ -23,6 +23,23 @@ export default function ProjectsList() {
       await load()
       return msg
     })
+
+  // Moves a project to a position; every other project shifts automatically.
+  const move = (id: string, position: number) =>
+    task(async () => {
+      await run(client().rpc('place_project', { p_id: id, p_position: position }))
+      await load()
+      return 'Order updated. Other projects shifted automatically.'
+    })
+
+  const copyLink = async (slug: string) => {
+    try {
+      await navigator.clipboard.writeText(`${location.origin}/projects/${encodeURIComponent(slug)}`)
+      setNotice({ kind: 'ok', text: 'Project link copied.' })
+    } catch {
+      setNotice({ kind: 'err', text: 'Could not copy. Open the project page and copy the address bar.' })
+    }
+  }
 
   const remove = (p: Row) => {
     if (!window.confirm(`Permanently delete “${p.title}” and its images? Consider Archive instead.`)) return
@@ -50,6 +67,7 @@ export default function ProjectsList() {
           </button>
         ))}
       </div>
+      <p className="ad-muted">Change a project’s order number and click away: it takes that position and every other project shifts automatically.</p>
       <Notice n={notice} />
       {rows && shown.length === 0 && <p className="ad-muted">No projects in this view.</p>}
       {shown.map((p) => (
@@ -58,24 +76,31 @@ export default function ProjectsList() {
             <strong>{p.title}</strong>
             <span className={`ad-badge ${p.state}`}>{p.state}</span>
             {p.featured && <span className="ad-badge feat">★ Featured</span>}
-            <small className="ad-muted">/{p.slug} · {p.status}</small>
+            <small className="ad-muted">/projects/{p.slug} · {p.status}</small>
           </div>
           <label className="ad-order">
             Order
             <input
               key={`${p.id}-${p.sort_order}`}
               type="number"
+              min={1}
               className="ad-input"
               defaultValue={p.sort_order}
               disabled={busy}
               onBlur={(e) => {
-                const n = Number(e.target.value)
-                if (!Number.isNaN(n) && n !== p.sort_order) void patch(p.id, { sort_order: n })
+                const n = Math.floor(Number(e.target.value))
+                if (!Number.isNaN(n) && n >= 1 && n !== p.sort_order) void move(p.id, n)
               }}
             />
           </label>
           <div className="ad-actions">
             <button className="ad-btn primary" onClick={() => nav(`/admin/projects/${p.id}`)}>Edit</button>
+            {p.state === 'published' && (
+              <>
+                <a className="ad-btn" href={`/projects/${encodeURIComponent(p.slug)}`} target="_blank" rel="noopener noreferrer">Open page ↗</a>
+                <button className="ad-btn" onClick={() => void copyLink(p.slug)}>Copy link</button>
+              </>
+            )}
             {p.state === 'draft' && <button className="ad-btn" disabled={busy} onClick={() => void patch(p.id, { state: 'published' }, 'Published.')}>Publish</button>}
             {p.state === 'published' && <button className="ad-btn" disabled={busy} onClick={() => void patch(p.id, { state: 'draft' }, 'Moved to drafts.')}>Unpublish</button>}
             {p.state === 'archived' ? (

@@ -9,6 +9,7 @@ import {
   IconExternal,
   IconStar,
   IconCheck,
+  IconCopy,
   IconFileMd,
   IconFileJson,
   IconFolder,
@@ -48,6 +49,16 @@ function CodeBlock({ text, label }: { text: string; label: string }) {
 export default function ProjectEditorExpansion({ project, onClose }: Props) {
   const [active, setActive] = useState('overview.md')
   const [closing, setClosing] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(`${location.origin}/projects/${encodeURIComponent(project.slug)}`)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+    } catch {
+      /* clipboard blocked: the address bar already holds the link */
+    }
+  }
   const closeRef = useRef<HTMLButtonElement | null>(null)
   const winRef = useRef<HTMLDivElement | null>(null)
 
@@ -365,6 +376,9 @@ export default function ProjectEditorExpansion({ project, onClose }: Props) {
             </div>
           </div>
           <div className="pw-top-right">
+            <button type="button" className="pw-btn" onClick={() => void copyLink()} aria-label="Copy link to this project">
+              {copied ? <IconCheck /> : <IconCopy />}<span className="lbl-txt">{copied ? 'Copied' : 'Copy link'}</span>
+            </button>
             {project.repoUrl && (
               <a className="pw-btn" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
                 <IconGitHub /><span className="lbl-txt">GitHub</span>
@@ -383,7 +397,7 @@ export default function ProjectEditorExpansion({ project, onClose }: Props) {
 
         <div className="pw-body">
           <aside className="pw-side" aria-label="Project files">
-            <div className="pw-side-h">EXPLORER</div>
+            <div className="pw-side-h">Explorer</div>
             <div className="pw-folder"><IconFolder /> {project.slug}/</div>
             {files.map((f) => (
               <button

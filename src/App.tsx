@@ -16,6 +16,7 @@ import CertificationsSection from './components/CertificationsSection'
 import Reveal from './components/Reveal'
 import { useEntries } from './lib/useEntries'
 import { useInstagram } from './lib/useInstagram'
+import { trackVisit } from './lib/trackVisit'
 
 export default function App() {
   const { profile, projects, skills, education, beyondCode, status, errorMessage } = usePortfolioData()
@@ -23,6 +24,10 @@ export default function App() {
   const instagramUrl = useInstagram()
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null)
   const [paletteOpen, setPaletteOpen] = useState(false)
+
+  useEffect(() => {
+    void trackVisit()
+  }, [])
   const skillDomains = [...new Set(skills.flatMap((skill) => skill.domains))]
     .filter((domain) => domain.trim() && domain.trim().toLowerCase() !== 'uncategorized')
 
@@ -104,7 +109,7 @@ export default function App() {
             <span className="tech-chip">Netlify</span>
           </div>
           <p className="footer-copyright">
-            Interactive IDE Portfolio &bull; All rights reserved &bull; {new Date().getFullYear()}
+            &copy; {new Date().getFullYear()}
           </p>
         </div>
       </footer>

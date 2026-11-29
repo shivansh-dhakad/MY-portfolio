@@ -46,12 +46,12 @@ export default function CertificationsSection({ entries }: { entries: EntryItem[
         <div>
           <div className="section-tag">
             <IconTerminal />
-            <span>CERTIFICATES</span>
+            <span>Credentials</span>
           </div>
           <h2 id="certs-heading" className="section-title">
             Certifications &amp; achievements
           </h2>
-          <p className="section-desc">Courses I have completed and milestones I have reached.</p>
+          <p className="section-desc">Courses I have completed and milestones I have reached</p>
         </div>
 
         {needsToggle && (

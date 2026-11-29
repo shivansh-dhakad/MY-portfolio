@@ -21,10 +21,10 @@ export default function LearningJourney() {
   )
   const [stop, setStop] = useState(0) // where the car is
   const [arrived, setArrived] = useState(true)
-  const [resetting, setResetting] = useState(false)
+  const resetting = false
   const [openIdx, setOpenIdx] = useState<number | null>(null) // visitor's choice, overrides the car
 
-  // The marker travels stop to stop, parks for a moment, then starts over.
+  // The marker travels stop to stop once and stays on the last one.
   useEffect(() => {
     if (reduced) return
     let alive = true
@@ -37,22 +37,11 @@ export default function LearningJourney() {
     const dwell = (i: number) => {
       setStop(i)
       setArrived(true)
+      if (i === last) return // the marker settles on the final stop
       later(() => {
-        if (i === last) {
-          setArrived(false)
-          setResetting(true)
-          later(() => {
-            setStop(0)
-            later(() => {
-              setResetting(false)
-              dwell(0)
-            }, 80)
-          }, 400)
-        } else {
-          setArrived(false)
-          setStop(i + 1)
-          later(() => dwell(i + 1), MOVE_MS)
-        }
+        setArrived(false)
+        setStop(i + 1)
+        later(() => dwell(i + 1), MOVE_MS)
       }, DWELL_MS)
     }
     dwell(0)
@@ -75,14 +64,14 @@ export default function LearningJourney() {
       <div className="section-header">
         <div className="section-tag">
           <IconTerminal />
-          <span>ROADMAP // EVOLUTION</span>
+          <span>Journey</span>
         </div>
         <h2 id="journey-heading" className="section-title">
           My Journey of Learning
         </h2>
         <p className="section-desc">
-          Six stops, from first lines of code to autonomous agents. Watch the marker travel the route, or
-          hover (tap) a stop to read its notes in the terminal below.
+          Six stops, from first lines of code to autonomous agents. Hover or tap a stop to read its
+          notes in the terminal below.
         </p>
       </div>
 
@@ -91,14 +80,14 @@ export default function LearningJourney() {
           <div className="jr-road" aria-hidden="true">
             <div
               className={`jr-road-fill ${resetting ? 'resetting' : ''}`}
-              style={{ width: reduced ? '100%' : `${travelPct}%` }}
+              style={{ transform: `scaleX(${reduced ? 1 : travelPct / 100})` }}
             />
           </div>
 
           {!reduced && (
             <div
               className={`jr-traveler ${moving ? '' : 'arrived'} ${resetting ? 'resetting' : ''}`}
-              style={{ left: `${travelPct}%` }}
+              style={{ transform: `translateX(${travelPct}%)` }}
               aria-hidden="true"
             />
           )}

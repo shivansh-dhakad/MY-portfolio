@@ -32,7 +32,7 @@ export default function ScrollProgress() {
     >
       <div
         className="scroll-progress-fill"
-        style={{ width: `${progress}%` }}
+        style={{ transform: `scaleX(${progress / 100})` }}
       />
     </div>
   )

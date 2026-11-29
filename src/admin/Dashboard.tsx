@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
-import { count, errMsg } from './api'
+import { client, count, errMsg, run } from './api'
 import { Link } from './router'
 
 interface Counts { total: number; featured: number; published: number; draft: number; archived: number; unread: number }
+interface Visits { total: number; unique: number; day: number; week: number; month: number }
 
 export default function Dashboard() {
   const [c, setC] = useState<Counts | null>(null)
+  const [v, setV] = useState<Visits | null>(null)
+  const [visitErr, setVisitErr] = useState('')
   const [err, setErr] = useState('')
 
   useEffect(() => {
@@ -24,6 +27,13 @@ export default function Dashboard() {
         setErr(errMsg(e))
       }
     })()
+    void (async () => {
+      try {
+        setV(await run<Visits | null>(client().rpc('visit_stats')))
+      } catch (e) {
+        setVisitErr(errMsg(e))
+      }
+    })()
   }, [])
 
   const cards: { label: string; key: keyof Counts; to: string }[] = [
@@ -33,6 +43,14 @@ export default function Dashboard() {
     { label: 'Drafts', key: 'draft', to: '/admin/projects' },
     { label: 'Archived', key: 'archived', to: '/admin/projects' },
     { label: 'Unread messages', key: 'unread', to: '/admin/messages' },
+  ]
+
+  const visitCards: { label: string; key: keyof Visits }[] = [
+    { label: 'Unique visitors', key: 'unique' },
+    { label: 'Total visits', key: 'total' },
+    { label: 'Visitors, last 24h', key: 'day' },
+    { label: 'Visitors, last 7 days', key: 'week' },
+    { label: 'Visitors, last 30 days', key: 'month' },
   ]
 
   return (
@@ -47,6 +65,26 @@ export default function Dashboard() {
           </Link>
         ))}
       </div>
+
+      <h2 className="ad-h2">Portfolio visitors</h2>
+      {visitErr && (
+        <p className="ad-notice err" role="alert">
+          Could not load visits: {visitErr}. Run supabase/migration_visits.sql once.
+        </p>
+      )}
+      <div className="ad-stats">
+        {visitCards.map((s) => (
+          <div key={s.label} className="ad-stat">
+            <strong>{v ? v[s.key] : '…'}</strong>
+            <span>{s.label}</span>
+          </div>
+        ))}
+      </div>
+      <p className="ad-muted">
+        You are not counted (any browser that has signed in to the admin, and localhost, are skipped). A “visit” is one browser session;
+        “unique visitors” counts distinct browsers.
+      </p>
+
       <p className="ad-muted">Counts are read live from the database. Only <b>published</b> projects are visible to visitors.</p>
       <div className="ad-actions">
         <Link to="/admin/projects/new" className="ad-btn primary">+ New project</Link>

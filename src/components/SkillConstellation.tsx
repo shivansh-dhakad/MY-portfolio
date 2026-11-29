@@ -573,10 +573,10 @@ export default function SkillConstellation({
         <div className="section-header">
           <div className="section-tag">
             <IconTerminal />
-            <span>CONSTELLATION // CONNECTED SKILLS</span>
+            <span>Skills</span>
           </div>
-          <h2 id="skills-heading" className="section-title">Interactive Skill Constellation</h2>
-          <p className="section-desc">No skills are currently saved in Supabase.</p>
+          <h2 id="skills-heading" className="section-title">Skills</h2>
+          <p className="section-desc">No skills are currently saved in Supabase</p>
         </div>
       </section>
     )
@@ -609,10 +609,10 @@ export default function SkillConstellation({
       <div className="section-header">
         <div className="section-tag">
           <IconTerminal />
-          <span>CONSTELLATION // CONNECTED SKILLS</span>
+          <span>Skills</span>
         </div>
         <h2 id="skills-heading" className="section-title">
-          Interactive Skill Constellation
+          Skills and how they connect
         </h2>
         <p className="section-desc">
           Explore how technologies connect across domains. Shared skills sit between their clusters; select
@@ -650,7 +650,7 @@ export default function SkillConstellation({
           </div>
           <div className="sk-experience">
             <div className="sk-subtitle">Project usage</div>
-            <p className="sk-filter-note">Evidence from projects, not a self-reported proficiency rating.</p>
+            <p className="sk-filter-note">Evidence from projects, not a self-reported proficiency rating</p>
             {([
               ['all', 'Any experience'],
               ['frequent', 'Frequent · 3+ projects'],
@@ -677,7 +677,7 @@ export default function SkillConstellation({
             <div className="skill-search-box">
               <IconSearch className="search-icon" />
               <input
-                type="text" placeholder="Search or click a node..." value={searchQuery}
+                type="text" placeholder="Search skills" value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter') focusSearchResult() }}
                 className="skill-search-input" aria-label="Search skills"
@@ -691,7 +691,7 @@ export default function SkillConstellation({
             <span className="sk-result-count">{skillNodes.filter((n) => !isDim(n)).length} shown</span>
             <div className="sk-link-legend" aria-label="Graph connection legend">
               <span><i className="sk-legend-domain" />Domains</span>
-              <span><i className="sk-legend-related" />Admin links</span>
+              <span><i className="sk-legend-related" />Related</span>
             </div>
           </div>
 
@@ -762,7 +762,6 @@ export default function SkillConstellation({
                             <rect
                               x={-n.w / 2} y={-15} width={n.w} height={30} rx={15}
                               fill="#121216" stroke={n.color} strokeWidth={2}
-                              style={{ filter: `drop-shadow(0 0 7px ${n.color})` }}
                             />
                             <text
                               textAnchor="middle" dy={4} fill="#ffffff"
@@ -789,7 +788,6 @@ export default function SkillConstellation({
                               fill="#181820"
                               stroke={isSel ? '#ffffff' : n.color}
                               strokeWidth={isSel ? 2.8 : 1.6}
-                              style={{ filter: isSel ? `drop-shadow(0 0 7px ${n.color})` : undefined }}
                             />
                             {shared ? (
                               // one wedge per domain so shared skills show every colour they belong to
@@ -872,7 +870,7 @@ export default function SkillConstellation({
           {hovered && (
             <div
               className="constellation-tooltip"
-              style={{ borderColor: hovered.color, boxShadow: `0 8px 24px rgba(0,0,0,.8), 0 0 16px ${hovered.color}40` }}
+              style={{ borderColor: hovered.color }}
             >
               <div className="tooltip-head" style={{ color: hovered.color }}>{hovered.name}</div>
               <div className="tooltip-domain">

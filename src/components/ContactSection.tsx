@@ -69,7 +69,7 @@ export default function ContactSection({ profile, instagramUrl }: ContactSection
 
       setStatusMessage({
         type: 'success',
-        text: 'Message sent. Thanks for reaching out!',
+        text: 'Message sent. Thank you for reaching out',
       })
       setName('')
       setEmail('')
@@ -92,13 +92,13 @@ export default function ContactSection({ profile, instagramUrl }: ContactSection
       <div className="section-header">
         <div className="section-tag">
           <IconTerminal />
-          <span>CONTACT</span>
+          <span>Contact</span>
         </div>
         <h2 id="contact-heading" className="section-title">
           Contact me
         </h2>
         <p className="section-desc">
-          Send me a message, or find me on LinkedIn and GitHub.
+          Send me a message, or find me on LinkedIn and GitHub
         </p>
       </div>
 
@@ -107,13 +107,13 @@ export default function ContactSection({ profile, instagramUrl }: ContactSection
         <div className="contact-form-card">
           <h3 className="card-subhead">Send a message</h3>
           <p className="form-subnote">
-            Your message goes straight to my inbox.
+            Your message goes straight to my inbox
           </p>
 
           <form onSubmit={handleSubmit} className="contact-form">
             <div className="form-group">
               <label htmlFor="contact-name" className="form-label">
-                Name:
+                Name
               </label>
               <input
                 id="contact-name"
@@ -129,7 +129,7 @@ export default function ContactSection({ profile, instagramUrl }: ContactSection
 
             <div className="form-group">
               <label htmlFor="contact-email" className="form-label">
-                Email Address:
+                Email address
               </label>
               <input
                 id="contact-email"
@@ -145,7 +145,7 @@ export default function ContactSection({ profile, instagramUrl }: ContactSection
 
             <div className="form-group">
               <label htmlFor="contact-msg" className="form-label">
-                Message:
+                Message
               </label>
               <textarea
                 id="contact-msg"
@@ -183,13 +183,13 @@ export default function ContactSection({ profile, instagramUrl }: ContactSection
         <div className="contact-channels-card">
           <h3 className="card-subhead">Other ways to reach me</h3>
           <p className="form-subnote">
-            Email me, or find me on GitHub and LinkedIn.
+            Email me, or find me on GitHub and LinkedIn
           </p>
 
           {/* Copy Email Box */}
           <div className="email-copy-box">
             <div className="email-label-col">
-              <span className="email-label">EMAIL</span>
+              <span className="email-label">Email</span>
               <span className="email-val">{profile.email}</span>
             </div>
             <button
@@ -201,7 +201,7 @@ export default function ContactSection({ profile, instagramUrl }: ContactSection
               {copied ? (
                 <>
                   <IconCheck />
-                  <span>Copied!</span>
+                  <span>Copied</span>
                 </>
               ) : (
                 <>

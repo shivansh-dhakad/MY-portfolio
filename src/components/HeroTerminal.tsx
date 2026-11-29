@@ -42,7 +42,7 @@ function runCommand(cmd: string, skillDomains: string[]): CommandResult {
     case 'help':
       return {
         lines: [
-          'AVAILABLE COMMANDS:',
+          'Available commands',
           '  help       show this list',
           '  about      developer background  -> #about',
           '  journey    learning roadmap      -> #journey',
@@ -59,30 +59,30 @@ function runCommand(cmd: string, skillDomains: string[]): CommandResult {
     case 'about':
       return {
         lines: [
-          'SHIVANSH DHAKAD // DEVELOPER DOSSIER',
+          'Shivansh Dhakad',
           'Student focusing on Machine Learning & AI development',
           'LNCT Bhopal · B.Tech CSE (AI & ML) · 2024–2028',
-          'Opening #about ...',
+          'Opening #about',
         ],
         target: 'about',
       }
     case 'journey':
       return {
         lines: [
-          'LEARNING HIGHWAY:',
+          'Learning route',
           '  [01] Basic Languages  [02] Data Analysis  [03] Machine Learning',
           '  [04] Deep Learning    [05] Generative AI  [06] Agentic AI',
-          'Opening #journey ...',
+          'Opening #journey',
         ],
         target: 'journey',
       }
     case 'projects':
       return {
         lines: [
-          'PROJECTS (9):',
+          'Projects (9)',
           '  ★ VarunaDrishti · LUMINA · KrishiMitra · CardioShield AI · English–Hindi Translator',
           '    ResQGrid · Data Analysis & ML Website · NibandhAI · Mobile Price Prediction',
-          'Opening #projects ...',
+          'Opening #projects',
         ],
         target: 'projects',
       }
@@ -92,9 +92,9 @@ function runCommand(cmd: string, skillDomains: string[]): CommandResult {
         : ['  No domains assigned.']
       return {
         lines: [
-          `SKILL DOMAINS (${skillDomains.length}):`,
+          `Skill domains (${skillDomains.length})`,
           ...domainLines,
-          'Opening #skills ...',
+          'Opening #skills',
         ],
         target: 'skills',
       }
@@ -102,20 +102,20 @@ function runCommand(cmd: string, skillDomains: string[]): CommandResult {
     case 'education':
       return {
         lines: [
-          'EDUCATION:',
+          'Education',
           '  LNCT Bhopal: B.Tech CSE (AI & ML), 2024–2028',
           '  Gurukul School, Bareli: Class XII completed (PCM), 2022–2024',
-          'Opening #education ...',
+          'Opening #education',
         ],
         target: 'education',
       }
     case 'contact':
       return {
         lines: [
-          'CONTACT:',
+          'Contact',
           '  GitHub    github.com/shivansh-dhakad',
           '  LinkedIn  linkedin.com/in/shivansh-dhakad-007679294',
-          'Opening #contact ...',
+          'Opening #contact',
         ],
         target: 'contact',
       }
@@ -165,7 +165,6 @@ export default function HeroTerminal({ intro, skillDomains }: { intro?: string; 
   // intro typewriter
   const [currentRow, setCurrentRow] = useState(0)
   const [currentChar, setCurrentChar] = useState(1)
-  const [isWaitingLoop, setIsWaitingLoop] = useState(false)
 
   // interactive shell
   const [history, setHistory] = useState<HistoryItem[]>([])
@@ -180,7 +179,7 @@ export default function HeroTerminal({ intro, skillDomains }: { intro?: string; 
   const introDone = currentRow >= rows.length
   const paused = history.length > 0 || focused || input.length > 0
 
-  // Typewriter + auto-rerun (2.6 s). Pauses while the visitor is interacting.
+  // Types the intro once, then waits for the visitor.
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced) {
@@ -190,19 +189,7 @@ export default function HeroTerminal({ intro, skillDomains }: { intro?: string; 
     }
     if (paused) return
 
-    if (isWaitingLoop) {
-      const t = setTimeout(() => {
-        setCurrentRow(0)
-        setCurrentChar(1)
-        setIsWaitingLoop(false)
-      }, 2600)
-      return () => clearTimeout(t)
-    }
-
-    if (currentRow >= rows.length) {
-      setIsWaitingLoop(true)
-      return
-    }
+    if (currentRow >= rows.length) return
 
     const target = rows[currentRow]
     if (!target) return
@@ -216,7 +203,7 @@ export default function HeroTerminal({ intro, skillDomains }: { intro?: string; 
       setCurrentChar(0)
     }, target.prompt ? 300 : 100)
     return () => clearTimeout(t)
-  }, [currentRow, currentChar, isWaitingLoop, rows, paused])
+  }, [currentRow, currentChar, rows, paused])
 
   // keep newest output in view (inside the terminal only)
   useEffect(() => {
@@ -288,10 +275,7 @@ export default function HeroTerminal({ intro, skillDomains }: { intro?: string; 
           <i />
           <i />
         </span>
-        <span className="term-title">zsh: shivansh@portfolio ~ (auto-reruns)</span>
-        <span className="term-loop-tag" style={{ opacity: paused || isWaitingLoop ? 1 : 0.4 }}>
-          {paused ? 'interactive' : isWaitingLoop ? 'rerunning in 2s...' : 'active'}
-        </span>
+        <span className="term-title">zsh: shivansh@portfolio ~</span>
       </div>
 
       <div

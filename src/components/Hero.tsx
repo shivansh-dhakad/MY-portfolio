@@ -1,7 +1,6 @@
 import { PROFILE_DATA, type ProjectItem } from '../data/portfolioData'
 import PhotoPixelDissolve from './PhotoPixelDissolve'
 import HeroTerminal from './HeroTerminal'
-import AmberParticles from './AmberParticles'
 import { IconGitHub, IconLinkedIn } from './Icons'
 
 interface HeroProps {
@@ -23,8 +22,6 @@ export default function Hero({ profile, projects, skillDomains }: HeroProps) {
 
   return (
     <section id="index" className="hero" aria-labelledby="hero-title">
-      <AmberParticles />
-
       <div className="hero-grid">
         {/* Left Column: Photograph with pixel dissolve corner effect */}
         <div className="hero-photo-col">
@@ -36,10 +33,7 @@ export default function Hero({ profile, projects, skillDomains }: HeroProps) {
 
         {/* Right Column: Prominent name, headline, terminal intro, actions */}
         <div className="hero-copy">
-          <div className="hero-badge" aria-hidden="true">
-            <span className="badge-dot" />
-            <span>AI & ML DEVELOPER // LNCT BHOPAL</span>
-          </div>
+          <p className="hero-badge">AI &amp; ML student &middot; LNCT Bhopal</p>
 
           <h1 id="hero-title" className="hero-name">
             <span className="name-first">{first}</span>{' '}
@@ -99,7 +93,7 @@ export default function Hero({ profile, projects, skillDomains }: HeroProps) {
                 title="Sanitized PDF (without phone number) being uploaded soon"
                 aria-label="Resume coming soon"
               >
-                <span className="btn-tag">COMING SOON</span>
+                <span className="btn-tag">Coming soon</span>
                 <span>Resume</span>
               </span>
             )}

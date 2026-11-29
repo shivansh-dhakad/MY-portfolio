@@ -1,0 +1,52 @@
+/* Floating pill navigation. Loaded after overrides.css (imported by TopNav.tsx). */
+html { scroll-padding-top: 6rem; }
+.hero { min-height: calc(100svh - 5.25rem); }
+
+.topnav {
+  position: sticky; top: 0; z-index: 10; display: block;
+  padding: 0.75rem var(--space-2) 0.5rem;
+  background: linear-gradient(var(--ink-0) 55%, transparent);
+  border: 0;
+  pointer-events: none; /* only the pill is clickable */
+}
+.topnav-pill {
+  pointer-events: auto; position: relative;
+  display: flex; align-items: center; gap: 0.5rem;
+  max-width: var(--page); margin: 0 auto; padding: 0.4rem;
+  background: var(--ink-1); border: 1px solid var(--line-strong); border-radius: 28px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.topnav .brand { flex-shrink: 0; padding: 0 0.75rem 0 0.9rem; }
+
+.topnav .topnav-nav { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.topnav .topnav-nav::-webkit-scrollbar { display: none; }
+.topnav .topnav-tabs { justify-content: center; gap: 0.25rem; padding: 0 !important; }
+
+.topnav-tab-btn { gap: 0.5rem; padding: 0.7rem 1rem; border-radius: 16px; border-color: transparent; }
+.topnav-tab-btn.active { background: var(--ink-3); color: var(--accent); border-color: transparent; }
+.tab-ico { display: inline-flex; flex-shrink: 0; }
+
+/* Right-hand chip (amber tint, like the profile chip in the reference) */
+.cmd-palette-btn {
+  margin-left: 0; flex-shrink: 0; padding: 0.75rem 1.1rem; border-radius: 16px;
+  border-color: transparent; color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--ink-1));
+}
+.cmd-palette-btn:hover { color: var(--accent-light); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.cmd-kbd { background: rgba(0, 0, 0, 0.3); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+
+@media (max-width: 1180px) {
+  .tab-ico { display: none; }
+  .topnav-tab-btn { padding: 0.6rem 0.75rem; }
+}
+
+@media (max-width: 760px) {
+  .tab-ico { display: inline-flex; }
+  .topnav { padding: 0.5rem var(--space-1) 0.25rem; }
+  .topnav-pill { border-radius: 22px; }
+  .topnav .topnav-nav {
+    top: calc(100% + 0.5rem); border: 1px solid var(--line-strong); border-radius: 20px; overflow: visible;
+  }
+  .topnav-tab-btn { padding: 0.75rem; border-radius: 12px; }
+  .cmd-palette-btn { padding: 0.65rem 0.75rem; }
+}

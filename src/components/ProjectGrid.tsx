@@ -22,6 +22,17 @@ function useColumns() {
   return cols
 }
 
+// /projects/<slug> opens that project directly
+const slugFromPath = (): string | null => {
+  const m = location.pathname.match(/^\/projects\/([^/]+)\/?$/)
+  if (!m) return null
+  try {
+    return decodeURIComponent(m[1])
+  } catch {
+    return null
+  }
+}
+
 interface ProjectGridProps {
   projects: ProjectItem[]
   selectedSkill: string | null
@@ -29,10 +40,31 @@ interface ProjectGridProps {
 }
 
 export default function ProjectGrid({ projects, selectedSkill, onClearSkillFilter }: ProjectGridProps) {
-  const [openSlug, setOpenSlug] = useState<string | null>(null)
+  const [openSlug, setOpenSlug] = useState<string | null>(slugFromPath)
   const [activeTab, setActiveTab] = useState<'All' | 'Featured'>('All')
   const [showAll, setShowAll] = useState(false)
   const cols = useColumns()
+
+  const openWindow = (slug: string) => {
+    setOpenSlug(slug)
+    history.pushState(null, '', `/projects/${encodeURIComponent(slug)}`)
+  }
+  const closeWindow = () => {
+    setOpenSlug(null)
+    if (slugFromPath()) history.replaceState(null, '', '/')
+  }
+
+  // Browser back/forward opens or closes the project window
+  useEffect(() => {
+    const onPop = () => setOpenSlug(slugFromPath())
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  // Landing on a project link: put the projects section behind the window
+  useEffect(() => {
+    if (slugFromPath()) window.setTimeout(() => document.getElementById('projects')?.scrollIntoView(), 50)
+  }, [])
 
   const displayedProjects = useMemo(() => {
     let list = [...projects]
@@ -53,7 +85,7 @@ export default function ProjectGrid({ projects, selectedSkill, onClearSkillFilte
   useEffect(() => {
     const onOpen = (e: Event) => {
       const slug = (e as CustomEvent<string>).detail
-      if (projects.some((p) => p.slug === slug)) setOpenSlug(slug)
+      if (projects.some((p) => p.slug === slug)) openWindow(slug)
     }
     window.addEventListener('portfolio:open-project', onOpen)
     return () => window.removeEventListener('portfolio:open-project', onOpen)
@@ -76,7 +108,7 @@ export default function ProjectGrid({ projects, selectedSkill, onClearSkillFilte
       <div className="section-header">
         <div className="section-tag">
           <IconFolder />
-          <span>PROJECTS // IDE EXPLORER</span>
+          <span>Work</span>
         </div>
         <h2 id="projects-heading" className="section-title">
           Projects
@@ -143,7 +175,7 @@ export default function ProjectGrid({ projects, selectedSkill, onClearSkillFilte
                 project={project}
                 isExpanded={openSlug === project.slug}
                 isMatchingSkill={isMatchingSkill}
-                onToggleExpand={() => setOpenSlug(project.slug)}
+                onToggleExpand={() => openWindow(project.slug)}
               />
             </div>
           )
@@ -154,7 +186,7 @@ export default function ProjectGrid({ projects, selectedSkill, onClearSkillFilte
         <ProjectEditorExpansion
           key={openProject.slug}
           project={openProject}
-          onClose={() => setOpenSlug(null)}
+          onClose={closeWindow}
         />
       )}
     </section>

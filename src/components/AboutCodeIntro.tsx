@@ -10,7 +10,6 @@ interface CodeLine {
 export default function AboutCodeIntro() {
   const [copied, setCopied] = useState(false)
   const [revealedCount, setRevealedCount] = useState(0)
-  const [isWaitingLoop, setIsWaitingLoop] = useState(false)
 
   // Concise, readable developer profile code with concise line lengths to prevent overflow
   const codeLines: CodeLine[] = useMemo(
@@ -129,7 +128,7 @@ export default function AboutCodeIntro() {
     []
   )
 
-  // Auto-rerun loop: Streams line by line smoothly, then waits 10s before restarting
+  // Streams the code in line by line once
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReducedMotion) {
@@ -137,24 +136,13 @@ export default function AboutCodeIntro() {
       return
     }
 
-    if (isWaitingLoop) {
-      const waitTimer = setTimeout(() => {
-        setRevealedCount(0)
-        setIsWaitingLoop(false)
-      }, 10000) // 10-second timer before smooth rerun (not shown on screen)
-      return () => clearTimeout(waitTimer)
-    }
-
     if (revealedCount < codeLines.length) {
       const lineTimer = setTimeout(() => {
         setRevealedCount((prev) => prev + 1)
       }, 70)
       return () => clearTimeout(lineTimer)
-    } else {
-      // Completed all lines, start 10s pause before re-running
-      setIsWaitingLoop(true)
     }
-  }, [revealedCount, isWaitingLoop, codeLines.length])
+  }, [revealedCount, codeLines.length])
 
   const handleCopy = async () => {
     const rawText = codeLines.map((l) => l.plain).join('\n')
@@ -172,13 +160,13 @@ export default function AboutCodeIntro() {
       <div className="section-header">
         <div className="section-tag">
           <IconCode />
-          <span>ABOUT ME // WHO I AM</span>
+          <span>About</span>
         </div>
         <h2 id="about-heading" className="section-title">
-          Developer Background &amp; Engineering Philosophy
+          From raw data to a deployed API
         </h2>
         <p className="section-desc">
-          Building end-to-end intelligent systems by uniting mathematical fundamentals with production-grade AI code.
+          End-to-end ML systems, from dataset engineering and model design to production deployment
         </p>
       </div>
 
@@ -186,8 +174,8 @@ export default function AboutCodeIntro() {
         {/* Left Column: Human narrative story cards */}
         <div className="about-narrative-col">
           <div className="about-narrative-card">
-            <span className="narrative-tag">ENGINEERING FOCUS</span>
-            <h3 className="narrative-title">Machine Learning Student &amp; Applied AI Developer</h3>
+            <span className="narrative-tag">Engineering focus</span>
+            <h3 className="narrative-title">Machine learning student and applied AI developer</h3>
             <p className="narrative-para">
               I am an undergraduate Computer Science student at <strong>Lakshmi Narain College of Technology (LNCT), Bhopal (2024–2028)</strong>, specializing in Artificial Intelligence and Machine Learning.
             </p>
@@ -199,17 +187,17 @@ export default function AboutCodeIntro() {
           <div className="about-pillars-grid">
             <div className="pillar-item">
               <span className="pillar-num">01</span>
-              <h4>Mathematical Rigor</h4>
+              <h4>Mathematical rigor</h4>
               <p>Linear algebra, multivariate calculus, and probability theory forming the foundation of every model choice.</p>
             </div>
             <div className="pillar-item">
               <span className="pillar-num">02</span>
-              <h4>Production Mindset</h4>
+              <h4>Production mindset</h4>
               <p>Clean Python, PyTorch, and FastAPI endpoints built for low-latency inference and real-world deployment.</p>
             </div>
             <div className="pillar-item">
               <span className="pillar-num">03</span>
-              <h4>Domain Curiosity</h4>
+              <h4>Domain curiosity</h4>
               <p>Deep interest in remote sensing, agricultural technology, clinical diagnostics, and agentic autonomy.</p>
             </div>
           </div>

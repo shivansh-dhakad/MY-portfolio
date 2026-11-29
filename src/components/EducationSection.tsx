@@ -8,13 +8,13 @@ export default function EducationSection({ items }: { items: EducationItem[] }) 
       <div className="section-header">
         <div className="section-tag">
           <IconTerminal />
-          <span>EDUCATION // ACADEMIC RECORD</span>
+          <span>Education</span>
         </div>
         <h2 id="education-heading" className="section-title">
           Academic Background
         </h2>
         <p className="section-desc">
-          Formal academic institutions, fields of study, and years of completion.
+          Institutions, fields of study and years of completion
         </p>
       </div>
 
@@ -22,7 +22,7 @@ export default function EducationSection({ items }: { items: EducationItem[] }) 
         {items.map((item) => (
           <div key={item.id} className="education-minimal-card">
             <div className="edu-type-badge">
-              {item.type === 'college' ? 'COLLEGE EDUCATION' : 'SCHOOL EDUCATION'}
+              {item.type === 'college' ? 'College' : 'School'}
             </div>
 
             <h3 className="edu-institute-name">{item.institute}</h3>

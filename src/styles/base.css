@@ -17,10 +17,10 @@ a { color: inherit; }
   padding: 0 var(--space-2); background: var(--ink-1); border-bottom: 1px solid var(--line);
   font-family: var(--font-mono); font-size: var(--step--1);
 }
-.brand { text-decoration: none; color: var(--accent); font-weight: 700; padding: 0.9rem 0; }
+.brand { text-decoration: none; color: var(--accent); font-weight: 600; padding: 1rem 0; }
 .topnav nav { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .topnav ul { display: flex; gap: 6px; padding: 0.5rem 0 !important; margin: 0; padding: 0; list-style: none; }
-.hint { color: var(--text-dim); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.1rem 0.5rem; font: inherit; }
+.hint { color: var(--text-dim); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.125rem 0.5rem; font: inherit; }
 @media (max-width: 640px) { .hint { display: none; } }
 
 main { padding: 0; }
@@ -37,9 +37,9 @@ main { padding: 0; }
 @media (min-width: 900px) { .hero-grid { grid-template-columns: minmax(300px, 460px) 1fr; gap: var(--space-5); justify-items: stretch; } }
 .hero-copy { width: 100%; }
 
-h1 { margin: 0; font-size: var(--step-3); line-height: 0.92; letter-spacing: -0.03em; font-weight: 800; }
+h1 { margin: 0; font-size: var(--step-3); line-height: 0.92; letter-spacing: -0.03em; font-weight: 600; }
 h1 span { display: block; }
-.headline { margin: var(--space-2) 0 var(--space-3); font-size: var(--step-1); color: var(--accent); max-width: 44ch; line-height: 1.35; font-weight: 500; }
+.headline { margin: var(--space-2) 0 var(--space-3); font-size: var(--step-1); color: var(--text-muted); max-width: 44ch; line-height: 1.35; font-weight: 500; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-3); }
 
 /* --- Terminal Component Styling --- */
@@ -55,9 +55,9 @@ h1 span { display: block; }
 .term-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--space-2);
-  padding: 0.55rem 1rem;
+  padding: 0.5rem 1rem;
   border-bottom: 1px solid var(--line);
   font: 12px var(--font-mono);
   color: var(--text-dim);

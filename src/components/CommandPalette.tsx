@@ -44,7 +44,7 @@ export default function CommandPalette({
       // Section Jumps
       {
         id: 'sec-hero',
-        title: 'Home // Hero',
+        title: 'Home',
         subtitle: 'Profile photograph, headline & introduction',
         category: 'Sections',
         icon: IconTerminal,
@@ -52,7 +52,7 @@ export default function CommandPalette({
       },
       {
         id: 'sec-about',
-        title: 'About // about.py',
+        title: 'About',
         subtitle: 'Animated code-first introduction',
         category: 'Sections',
         icon: IconCode,
@@ -60,7 +60,7 @@ export default function CommandPalette({
       },
       {
         id: 'sec-education',
-        title: 'Education // Academic Record',
+        title: 'Education',
         subtitle: 'College (LNCT Bhopal) & School Education',
         category: 'Sections',
         icon: IconTerminal,
@@ -68,7 +68,7 @@ export default function CommandPalette({
       },
       {
         id: 'sec-journey',
-        title: 'Journey // Learning Highway',
+        title: 'Journey',
         subtitle: 'From Basic Languages to Data, ML, DL, GenAI & Agentic AI',
         category: 'Sections',
         icon: IconTerminal,
@@ -76,7 +76,7 @@ export default function CommandPalette({
       },
       {
         id: 'sec-skills',
-        title: 'Skills // Constellation',
+        title: 'Skills',
         subtitle: 'Interactive connected skill graph and tree',
         category: 'Sections',
         icon: IconTerminal,
@@ -84,7 +84,7 @@ export default function CommandPalette({
       },
       {
         id: 'sec-projects',
-        title: 'Projects // In-Place Editor',
+        title: 'Projects',
         subtitle: '9 machine learning & AI systems',
         category: 'Sections',
         icon: IconFolder,
@@ -92,7 +92,7 @@ export default function CommandPalette({
       },
       {
         id: 'sec-terminal',
-        title: 'Terminal // Hero Shell',
+        title: 'Terminal',
         subtitle: 'Run commands in the hero terminal',
         category: 'Sections',
         icon: IconTerminal,
@@ -103,7 +103,7 @@ export default function CommandPalette({
       },
       {
         id: 'sec-beyond',
-        title: 'Beyond Code // Interests',
+        title: 'Beyond the code',
         subtitle: 'Bansuri flute playing & long-distance bike riding',
         category: 'Sections',
         icon: IconMusic,
@@ -111,7 +111,7 @@ export default function CommandPalette({
       },
       {
         id: 'sec-contact',
-        title: 'Contact // Message Form',
+        title: 'Contact',
         subtitle: 'Direct email messaging & social links',
         category: 'Sections',
         icon: IconTerminal,

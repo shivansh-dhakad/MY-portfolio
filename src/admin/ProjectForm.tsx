@@ -169,8 +169,7 @@ export default function ProjectForm({ id }: { id?: string }) {
       ])
       setSkills(sk); setCats(ct); setSkillLinks(sd)
       if (!id) {
-        const top = await run<Row[]>(client().from('projects').select('sort_order').order('sort_order', { ascending: false }).limit(1))
-        setD(blank((top[0]?.sort_order ?? 0) + 1))
+        setD(blank(1)) // new projects start at position 1
         return
       }
       const row = await run<Row>(client().from('projects').select('*').eq('id', id).single())
@@ -221,6 +220,8 @@ export default function ProjectForm({ id }: { id?: string }) {
       let pid = d.id
       if (pid) await run(client().from('projects').update(row).eq('id', pid))
       else pid = (await run<Row>(client().from('projects').insert(row).select('id').single())).id
+      // puts the project at this position and shifts every other project automatically
+      await run(client().rpc('place_project', { p_id: pid, p_position: Math.max(1, Math.floor(Number(d.sort_order)) || 1) }))
 
       const cur = (await run<Row[]>(client().from('project_skills').select('skill_id').eq('project_id', pid))).map((r) => r.skill_id as string)
       const drop = cur.filter((x) => !d.skillIds.includes(x))
@@ -263,7 +264,7 @@ export default function ProjectForm({ id }: { id?: string }) {
           {text('category', 'Category', 'e.g. Computer Vision & Remote Sensing')}
           <Field label="Project status"><select className="ad-input" value={d.status} onChange={(e) => set('status', e.target.value as Draft['status'])}><option value="live">Live</option><option value="completed">Completed</option><option value="researching">Researching</option></select></Field>
           <Field label="Visibility" hint="Only “published” is visible to visitors."><select className="ad-input" value={d.state} onChange={(e) => set('state', e.target.value as Draft['state'])}><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></Field>
-          <Field label="Order number" hint="Lower numbers come first (featured always first)."><input className="ad-input" type="number" value={d.sort_order} onChange={(e) => set('sort_order', Number(e.target.value))} /></Field>
+          <Field label="Order number" hint="Position in the list. Other projects shift automatically (featured always first)."><input className="ad-input" type="number" value={d.sort_order} onChange={(e) => set('sort_order', Number(e.target.value))} /></Field>
           <Field label="Featured" className="ad-check"><input type="checkbox" checked={d.featured} onChange={(e) => set('featured', e.target.checked)} /></Field>
         </div>
         <div className="ad-media">

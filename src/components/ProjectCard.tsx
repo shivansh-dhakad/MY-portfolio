@@ -50,7 +50,7 @@ export default function ProjectCard({
           {project.featured && (
             <span className="badge-featured" title="Featured Project">
               <IconStar />
-              <span>FEATURED</span>
+              <span>Featured</span>
             </span>
           )}
           <span className={`badge-status status-${project.status.toLowerCase()}`}>

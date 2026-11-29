@@ -72,7 +72,11 @@ export default function AdminApp() {
     const check = async (hasSession: boolean) => {
       if (!hasSession) { setGate('out'); return }
       const { data, error } = await db.rpc('is_admin')
-      setGate(!error && data === true ? 'in' : 'denied')
+      const ok = !error && data === true
+      if (ok) {
+        try { localStorage.setItem('sd_owner', '1') } catch { /* ignore */ }
+      }
+      setGate(ok ? 'in' : 'denied')
     }
     const { data } = db.auth.onAuthStateChange((_e, session) => { setTimeout(() => void check(Boolean(session)), 0) })
     return () => data.subscription.unsubscribe()
