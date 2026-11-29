@@ -11,7 +11,7 @@ import ErrorBoundary from './components/ErrorBoundary'
 
 // The admin dashboard is a separate lazy chunk: visitors never download it.
 const AdminApp = lazy(() => import('./admin/AdminApp'))
-const isAdmin = location.pathname === '/admin' || location.pathname.startsWith('/admin/')
+const isAdmin = location.pathname === '/why-do-you-need-to-login-admin' || location.pathname.startsWith('/why-do-you-need-to-login-admin/')
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

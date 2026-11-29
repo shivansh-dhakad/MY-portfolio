@@ -1,6 +1,6 @@
 import { supabase } from './supabase'
 
-// Logs one visit per browser session. Skips you (any browser that has ever signed in to /admin),
+// Logs one visit per browser session. Skips you (any browser that has ever signed in to /why-do-you-need-to-login-admin),
 // anyone currently signed in, and localhost.
 export async function trackVisit() {
   if (!supabase) return

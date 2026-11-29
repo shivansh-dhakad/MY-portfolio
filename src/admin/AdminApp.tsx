@@ -16,13 +16,13 @@ import './admin.css'
 type Gate = 'loading' | 'out' | 'denied' | 'in' | 'noconfig'
 
 const NAV = [
-  { to: '/admin', label: 'Overview', key: '' },
-  { to: '/admin/profile', label: 'Profile', key: 'profile' },
-  { to: '/admin/projects', label: 'Projects', key: 'projects' },
-  { to: '/admin/skills', label: 'Skills', key: 'skills' },
-  { to: '/admin/content', label: 'Education & credentials', key: 'content' },
-  { to: '/admin/beyond-code', label: 'Beyond the code', key: 'beyond-code' },
-  { to: '/admin/messages', label: 'Messages', key: 'messages' },
+  { to: '/why-do-you-need-to-login-admin', label: 'Overview', key: '' },
+  { to: '/why-do-you-need-to-login-admin/profile', label: 'Profile', key: 'profile' },
+  { to: '/why-do-you-need-to-login-admin/projects', label: 'Projects', key: 'projects' },
+  { to: '/why-do-you-need-to-login-admin/skills', label: 'Skills', key: 'skills' },
+  { to: '/why-do-you-need-to-login-admin/content', label: 'Education & credentials', key: 'content' },
+  { to: '/why-do-you-need-to-login-admin/beyond-code', label: 'Beyond the code', key: 'beyond-code' },
+  { to: '/why-do-you-need-to-login-admin/messages', label: 'Messages', key: 'messages' },
 ]
 
 function Login() {
@@ -100,7 +100,7 @@ export default function AdminApp() {
       </main>
     )
 
-  const seg = path.replace(/^\/admin\/?/, '').split('/').filter(Boolean)
+  const seg = path.replace(/^\/why-do-you-need-to-login-admin\/?/, '').split('/').filter(Boolean)
   const section = seg[0] ?? ''
   let page
   if (section === 'profile') page = <ProfileAdmin />

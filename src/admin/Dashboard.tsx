@@ -37,12 +37,12 @@ export default function Dashboard() {
   }, [])
 
   const cards: { label: string; key: keyof Counts; to: string }[] = [
-    { label: 'Total projects', key: 'total', to: '/admin/projects' },
-    { label: 'Featured', key: 'featured', to: '/admin/projects' },
-    { label: 'Published', key: 'published', to: '/admin/projects' },
-    { label: 'Drafts', key: 'draft', to: '/admin/projects' },
-    { label: 'Archived', key: 'archived', to: '/admin/projects' },
-    { label: 'Unread messages', key: 'unread', to: '/admin/messages' },
+    { label: 'Total projects', key: 'total', to: '/why-do-you-need-to-login-admin/projects' },
+    { label: 'Featured', key: 'featured', to: '/why-do-you-need-to-login-admin/projects' },
+    { label: 'Published', key: 'published', to: '/why-do-you-need-to-login-admin/projects' },
+    { label: 'Drafts', key: 'draft', to: '/why-do-you-need-to-login-admin/projects' },
+    { label: 'Archived', key: 'archived', to: '/why-do-you-need-to-login-admin/projects' },
+    { label: 'Unread messages', key: 'unread', to: '/why-do-you-need-to-login-admin/messages' },
   ]
 
   const visitCards: { label: string; key: keyof Visits }[] = [
@@ -87,8 +87,8 @@ export default function Dashboard() {
 
       <p className="ad-muted">Counts are read live from the database. Only <b>published</b> projects are visible to visitors.</p>
       <div className="ad-actions">
-        <Link to="/admin/projects/new" className="ad-btn primary">+ New project</Link>
-        <Link to="/admin/profile" className="ad-btn">Edit profile</Link>
+        <Link to="/why-do-you-need-to-login-admin/projects/new" className="ad-btn primary">+ New project</Link>
+        <Link to="/why-do-you-need-to-login-admin/profile" className="ad-btn">Edit profile</Link>
         <a href="/" className="ad-btn" target="_blank" rel="noopener noreferrer">View public site</a>
       </div>
     </>

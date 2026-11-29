@@ -232,7 +232,7 @@ export default function ProjectForm({ id }: { id?: string }) {
       if (origCover.current && origCover.current !== d.cover_path) await removeFile('media', origCover.current)
       origCover.current = d.cover_path
       setImported(false)
-      if (!d.id) { nav(`/admin/projects/${pid}`); return }
+      if (!d.id) { nav(`/why-do-you-need-to-login-admin/projects/${pid}`); return }
       setD({ ...d, id: pid })
       return d.state === 'published' ? 'Saved — visible on the public site.' : `Saved as ${d.state} — not visible to visitors.`
     })
@@ -252,7 +252,7 @@ export default function ProjectForm({ id }: { id?: string }) {
     <form onSubmit={(e) => { e.preventDefault(); void save() }}>
       <div className="ad-titlebar">
         <h1 className="ad-h1">{d.id ? 'Edit project' : 'New project'}</h1>
-        <Link to="/admin/projects" className="ad-btn">← All projects</Link>
+        <Link to="/why-do-you-need-to-login-admin/projects" className="ad-btn">← All projects</Link>
       </div>
       {imported && <p className="ad-notice ok">Empty fields were pre-filled from the built-in resume content. Review them, then Save to store them in the database.</p>}
 

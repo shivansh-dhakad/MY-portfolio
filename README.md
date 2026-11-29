@@ -17,10 +17,10 @@ Check out the live site: https://portfolio-shivansh-dhakad.netlify.app/
 4. On an existing project, run `supabase/migration_skill_links.sql` and `supabase/migration_primary_skill_domain.sql` to enable skill links and primary-domain placement.
 
 ## Managing hobbies
-Sign in at `/admin` and open **Beyond the code** to add, edit, reorder, hide, or delete hobby cards. The card displays its title, category, icon, and the first sentence of its description. New Supabase setups receive the flute and cycling starter cards from `schema.sql`.
+Sign in at `/why-do-you-need-to-login-admin` and open **Beyond the code** to add, edit, reorder, hide , or delete hobby cards. The card displays its title, category, icon, and the first sentence of its description. New Supabase setups receive the flute and cycling starter cards from `schema.sql`.
 
 ## Managing skills
-In `/admin`, open **Skills** to manage domains and skills. Skills can belong to multiple domains; choose a primary domain to control graph placement and optionally link related skills. Use **Save all skills** once to submit changes. Deleting a domain removes its assignments but keeps the skills.
+In `/why-do-you-need-to-login-admin`, open **Skills** to manage domains and skills. Skills can belong to multiple domains; choose a primary domain to control graph placement and optionally link related skills. Use **Save all skills** once to submit changes. Deleting a domain removes its assignments but keeps the skills.
 
 ## Deploy to Netlify
 Import the GitHub repo, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` as environment variables, deploy.

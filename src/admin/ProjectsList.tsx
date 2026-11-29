@@ -58,7 +58,7 @@ export default function ProjectsList() {
     <>
       <div className="ad-titlebar">
         <h1 className="ad-h1">Projects</h1>
-        <Link to="/admin/projects/new" className="ad-btn primary">+ New project</Link>
+        <Link to="/why-do-you-need-to-login-admin/projects/new" className="ad-btn primary">+ New project</Link>
       </div>
       <div className="ad-tabs" role="tablist">
         {TABS.map((t) => (
@@ -94,7 +94,7 @@ export default function ProjectsList() {
             />
           </label>
           <div className="ad-actions">
-            <button className="ad-btn primary" onClick={() => nav(`/admin/projects/${p.id}`)}>Edit</button>
+            <button className="ad-btn primary" onClick={() => nav(`/why-do-you-need-to-login-admin/projects/${p.id}`)}>Edit</button>
             {p.state === 'published' && (
               <>
                 <a className="ad-btn" href={`/projects/${encodeURIComponent(p.slug)}`} target="_blank" rel="noopener noreferrer">Open page ↗</a>
